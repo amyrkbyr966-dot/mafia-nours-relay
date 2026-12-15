@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mafia-nours-relay
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: HOST_GRACE_MS
+        value: "25000"
+      - key: IDLE_CUTOFF_MS
+        value: "45000"
+      - key: PROXY_PING_MS
+        value: "20000"
