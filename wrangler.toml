@@ -1,0 +1,19 @@
+name = "mafia-nours-relay"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+HOST_GRACE_MS = "25000"
+MAX_ROOMS = "250"
+MAX_CLIENTS_PER_ROOM = "20"
+CONFIG_REVISION = "1"
+PRIMARY_RELAY_OVERRIDE = ""
+FALLBACK_RELAYS = ""
+
+[[durable_objects.bindings]]
+name = "MAFIA_RELAY_HUB"
+class_name = "MafiaRelayHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MafiaRelayHub"]
